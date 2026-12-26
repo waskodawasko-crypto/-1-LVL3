@@ -1,0 +1,19 @@
+from random import choice
+import telebot
+
+API_TOKEN = '9270241558:AAEQZJLWc_P3vV6qcQqFl6PO8hmgg1-RdWs'
+
+bot = telebot.TeleBot(API_TOKEN)
+
+# Handle '/start' and '/help'
+@bot.message_handler(commands=['help', 'start'])
+def send_welcome(message):
+    bot.reply_to(message, """\
+Hi there, I am EchoBot.
+I am here to echo your kind words back to you. Just say anything nice and I'll say the exact same thing to you!\
+""")
+
+@bot.message_handler(commands=['fact'])
+def fact_handler(message):
+    fact = choice(["Кошки спят по 12–16 часов в сутки (а иногда и дольше)", "Кошки умеют поворачивать уши на 180°", "Кошки пролезают в узкие щели благодаря особому строению скелета"])
+    bot.reply_to(message,fact)
